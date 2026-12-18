@@ -1,0 +1,47 @@
+{
+  "name": "music-lines",
+  "version": "1.3.1",
+  "description": "Music Lines - 系统声音实时律动可视化",
+  "main": "src/main/main.js",
+  "author": "Music Lines",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "icon": "node scripts/make-icon.js",
+    "build": "electron-builder --win nsis --publish never"
+  },
+  "build": {
+    "appId": "com.musiclines.app",
+    "productName": "Music Lines",
+    "electronDist": "node_modules/electron/dist",
+    "publish": {
+      "provider": "generic",
+      "url": "https://example.com/music-lines-updates/"
+    },
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Music Lines"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.2",
+    "electron-builder": "^26.18.0"
+  }
+}

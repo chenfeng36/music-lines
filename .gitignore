@@ -1,0 +1,7 @@
+node_modules/
+release/
+.screenshots/
+.trae-html-share-packages/
+*.log
+.DS_Store
+Thumbs.db

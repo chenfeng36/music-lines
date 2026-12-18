@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Music Lines</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <img class="logo" src="../../assets/icon.png" alt="Music Lines">
+        <div class="brand-text">
+          <h1>Music Lines</h1>
+          <p>系统声音 · 实时律动可视化</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="status-pill">
+          <span class="dot waiting" id="statusDot"></span>
+          <span id="statusText">正在启动…</span>
+          <span class="bpm" id="bpmText"></span>
+        </div>
+        <label class="switch-row">
+          <span>显示律动条</span>
+          <button class="switch" id="visibleSwitch" role="switch" aria-checked="true">
+            <span class="knob"></span>
+          </button>
+        </label>
+      </div>
+    </header>
+
+    <div class="error-bar hidden" id="errorBar">
+      <span id="errorText">音频未连接</span>
+      <button class="ghost-btn" id="retryBtn">重新连接音频</button>
+    </div>
+
+    <main>
+      <section class="col">
+        <div class="section-title">显示模式</div>
+        <div class="mode-grid" id="modeGrid"></div>
+
+        <div class="section-title">视觉风格</div>
+        <div class="style-grid" id="styleGrid"></div>
+      </section>
+
+      <section class="col">
+        <div class="section-title">主题</div>
+        <div class="theme-row" id="themeRow"></div>
+
+        <div class="section-title">参数</div>
+        <div class="card params">
+          <div class="slider-row">
+            <div class="slider-head"><span>灵敏度</span><span class="val" id="sensVal">1.20x</span></div>
+            <input type="range" id="sens" min="0.5" max="3" step="0.05">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>背景透明度</span><span class="val" id="bgOpVal">35%</span></div>
+            <input type="range" id="bgOp" min="0" max="100" step="1">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>尺寸缩放 <em>仅悬浮窗</em></span><span class="val" id="scaleVal">1.00x</span></div>
+            <input type="range" id="scale" min="0.6" max="1.6" step="0.05">
+          </div>
+        </div>
+
+        <div class="card params">
+          <div class="seg-row">
+            <span class="seg-label">回落速度</span>
+            <div class="seg" data-key="release">
+              <button data-value="slow">慢</button>
+              <button data-value="medium">中</button>
+              <button data-value="fast">快</button>
+            </div>
+          </div>
+          <div class="seg-row">
+            <span class="seg-label">频谱条数</span>
+            <div class="seg" data-key="bars">
+              <button data-value="64">64</button>
+              <button data-value="96">96</button>
+              <button data-value="128">128</button>
+            </div>
+          </div>
+          <div class="seg-row">
+            <span class="seg-label">静音行为</span>
+            <div class="seg" data-key="idleBehavior">
+              <button data-value="breathe">呼吸微光</button>
+              <button data-value="hide">自动隐藏</button>
+              <button data-value="static">静止</button>
+            </div>
+          </div>
+          <div class="seg-row">
+            <span class="seg-label">细条位置</span>
+            <div class="seg" data-key="edgePosition">
+              <button data-value="top">顶部</button>
+              <button data-value="bottom">底部</button>
+              <button data-value="left">左侧</button>
+              <button data-value="right">右侧</button>
+              <button data-value="all">四边</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="hint">快捷键 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd> 显示 / 隐藏律动条</div>
+      <label class="switch-row">
+        <span>开机自启</span>
+        <button class="switch" id="autostartSwitch" role="switch" aria-checked="false">
+          <span class="knob"></span>
+        </button>
+      </label>
+    </footer>
+  </div>
+
+  <script src="../shared/themes.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
